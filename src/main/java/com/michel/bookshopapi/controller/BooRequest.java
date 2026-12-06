@@ -1,4 +1,13 @@
 package com.michel.bookshopapi.controller;
 
-public class BooRequest {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PastOrPresent;
+import java.time.LocalDate;
+
+public record BooRequest(
+        @NotBlank String title,
+        @NotBlank String isbn,
+        @NotBlank String author,
+        @PastOrPresent LocalDate publishDate
+        ) {
 }
