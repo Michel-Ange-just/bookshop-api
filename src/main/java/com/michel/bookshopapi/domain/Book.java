@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
 import java.time.LocalDate;
 import java.util.UUID;
 import lombok.Getter;
@@ -38,6 +39,7 @@ public class Book {
   private String author;
 
   @NotNull
+  @PastOrPresent
   @Column(length = 255, nullable = false)
   private LocalDate publishDate;
 }
