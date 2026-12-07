@@ -1,9 +1,6 @@
 shop:
-  name: BookShop
-  currency: EUR
-  max-items-per-order: 10
-  default-page-size: 20
-  unpaid-order-timeout: 24h
+  name: BookShop (DEV)
+  max-items-per-order: 100
+  unpaid-order-timeout: 5m
   isbn-api:
-    base-url:  https://openlibrary.org
-    timeout: 5s
+    timeout: 10s
