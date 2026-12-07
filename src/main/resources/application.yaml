@@ -1,6 +1,10 @@
 spring:
   application:
-    name: bookshop-api
+    profile: dev
+
+shop:
+  name: BookShop
+  max-items-per-order: 10
 
   config:
     import: optional:file:.env[.properties]
