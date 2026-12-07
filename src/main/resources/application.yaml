@@ -1,10 +1,19 @@
 spring:
   application:
-    profile: dev
+    name: bookshop-api
+  profiles:
+    active: dev
+  liquibase:
+    enabled: false
+  config:
+    import: optional:file:.env[.properties]
 
 shop:
   name: BookShop
+  currency: EUR
   max-items-per-order: 10
-
-  config:
-    import: optional:file:.env[.properties]
+  default-page-size: 20
+  unpaid-order-timeout: 24h
+  isbn-api:
+    base-url: https://openlibrary.org
+    timeout: 5s
