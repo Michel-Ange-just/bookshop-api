@@ -10,6 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,8 +25,7 @@ public class Book {
   @GeneratedValue(strategy = GenerationType.AUTO)
   private UUID id;
 
-  @NotNull
-  @NotBlank // what is the difference with @NotEmpty
+  @NotBlank
   @Column(length = 255, nullable = true)
   private String title;
 
@@ -33,11 +33,11 @@ public class Book {
   @Column(length = 255, nullable = false)
   private String isbn;
 
-  @NotNull
+  @NotBlank
   @Column(length = 255, nullable = false)
   private String author;
 
-  @NotNull
+  @NotBlank
   @PastOrPresent
   @Column(length = 255, nullable = false)
   private LocalDate publishDate;
