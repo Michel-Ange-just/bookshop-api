@@ -16,6 +16,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
+@Builder(setterPrefix = "with")
 public class Book {
 
   @Id
