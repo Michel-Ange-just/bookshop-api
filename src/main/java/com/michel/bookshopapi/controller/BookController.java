@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -24,5 +26,10 @@ public class BookController {
   @GetMapping("/{id}")
   public BookResponse getBook(@PathVariable("id") UUID id) {
     return bookMapper.toBookResponse(bookService.findBookById(id));
+  }
+
+  @PatchMapping("/{id}")
+  public BookResponse patchBook(@PathVariable("id") UUID id, @RequestBody BookRequest bookRequest) {
+    return bookMapper.toBookResponse(bookService.updateBook(id, bookRequest));
   }
 }
