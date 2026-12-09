@@ -2,14 +2,14 @@ package com.michel.bookshopapi.controller;
 
 import com.michel.bookshopapi.config.ShopProperties;
 import com.michel.bookshopapi.service.InfoService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api")
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class infoController {
   private final InfoService infoService;
 
