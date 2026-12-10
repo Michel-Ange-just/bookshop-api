@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - includeAll:
+      patch: /changes
+      relativeToChangeLogFile: true
